@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://df4mkd6wyfkie"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_0lsku"]
+
+[node name="SimpleGun" type="Node2D"]
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="."]
+mesh = SubResource("QuadMesh_0lsku")

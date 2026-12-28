@@ -18,7 +18,7 @@ var moveDirection : Vector2 = Vector2.ZERO;
 var ZERO : Vector2 = Vector2.ZERO;
 var jump : bool = false;
 var grounded : bool = false;
-var numJumps : int = 2
+var numJumps : int = 0
 
 var alive : bool = true;
 

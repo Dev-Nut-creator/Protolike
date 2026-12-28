@@ -1,0 +1,43 @@
+[gd_scene load_steps=4 format=3 uid="uid://brxgjpe500tmc"]
+
+[ext_resource type="PackedScene" uid="uid://be8qbmt0fe144" path="res://Scenes/objects/Player/player.tscn" id="1_jjo3s"]
+[ext_resource type="PackedScene" uid="uid://bg1d6kkj3o2wh" path="res://Scenes/objects/Level/kill_barrier.tscn" id="2_8thdr"]
+[ext_resource type="PackedScene" uid="uid://bmqlwhekg3p6b" path="res://Scenes/objects/Level/Floor.tscn" id="3_ndsuu"]
+
+[node name="Level-1" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("1_jjo3s")]
+position = Vector2(30, 34)
+
+[node name="Player" parent="Player" index="0"]
+speed = 30.0
+
+[node name="Kill-Barrier" parent="." node_paths=PackedStringArray("Player") instance=ExtResource("2_8thdr")]
+position = Vector2(16006, 1107)
+scale = Vector2(2000, 3.858)
+Player = NodePath("../Player/Player")
+
+[node name="floors" type="Node2D" parent="."]
+position = Vector2(0, -3)
+
+[node name="Floor3" parent="floors" instance=ExtResource("3_ndsuu")]
+position = Vector2(1119, 503)
+scale = Vector2(1.1288929, 0.45502272)
+
+[node name="Floor2" parent="floors" instance=ExtResource("3_ndsuu")]
+position = Vector2(31, 503)
+scale = Vector2(1.1288929, 0.45502272)
+
+[node name="Floor4" parent="floors" instance=ExtResource("3_ndsuu")]
+position = Vector2(2044, 503)
+scale = Vector2(1.1288929, 0.45502272)
+
+[node name="Floor5" parent="floors" instance=ExtResource("3_ndsuu")]
+position = Vector2(2751, 363)
+scale = Vector2(1.1288929, 0.45502272)
+
+[node name="Floor5" parent="." instance=ExtResource("3_ndsuu")]
+position = Vector2(3489, 172)
+scale = Vector2(1.1288929, 0.45502272)
+
+[editable path="Player"]

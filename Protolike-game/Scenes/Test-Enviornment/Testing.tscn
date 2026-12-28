@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://c8pcc2sthno34"]
+
+[ext_resource type="PackedScene" uid="uid://be8qbmt0fe144" path="res://Scenes/objects/Player/player.tscn" id="1_1y5dw"]
+[ext_resource type="PackedScene" uid="uid://bmqlwhekg3p6b" path="res://Scenes/objects/Level/Floor.tscn" id="2_ib7pa"]
+
+[node name="Testing" type="Node2D"]
+
+[node name="Player" parent="." instance=ExtResource("1_1y5dw")]
+position = Vector2(224, 131)
+
+[node name="Floor" parent="." instance=ExtResource("2_ib7pa")]
+position = Vector2(267, 503)
+scale = Vector2(2000, 1)
