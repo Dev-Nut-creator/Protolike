@@ -8,12 +8,12 @@ size = Vector2(1.9142418, 5.5322266)
 [node name="Floor" type="Node2D"]
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="."]
-position = Vector2(-0.8149445, 6.199846)
+position = Vector2(-2, 6.0000005)
 scale = Vector2(476.26334, 49.07199)
 mesh = SubResource("QuadMesh_augei")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="."]
-scale = Vector2(1017.6354, 49.072)
+scale = Vector2(1058.0754, 49.072)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
 position = Vector2(-0.0024448335, 0.12634182)
