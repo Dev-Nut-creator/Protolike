@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://bg1d6kkj3o2wh"]
+
+[ext_resource type="Script" uid="uid://wrydgavwwlp2" path="res://Scenes/objects/Level/kill_barrier.gd" id="1_uyh07"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x7naa"]
+
+[node name="Kill-Barrier" type="Node2D"]
+script = ExtResource("1_uyh07")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_x7naa")

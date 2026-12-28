@@ -1,0 +1,32 @@
+[gd_scene load_steps=4 format=3 uid="uid://be8qbmt0fe144"]
+
+[ext_resource type="Script" uid="uid://15oym50pp4ci" path="res://Scenes/objects/Player/player.gd" id="1_v0iea"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_cvnsp"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6t5aa"]
+radius = 0.6037731
+height = 2.1333332
+
+[node name="Player" type="Node2D"]
+
+[node name="Player" type="CharacterBody2D" parent="."]
+physics_interpolation_mode = 1
+auto_translate_mode = 1
+scale = Vector2(26.500002, 22.500002)
+disable_mode = 2
+script = ExtResource("1_v0iea")
+gravityFactor = 0.09
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Player"]
+scale = Vector2(1, 0.99999994)
+mesh = SubResource("CapsuleMesh_cvnsp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("CapsuleShape2D_6t5aa")
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+scale = Vector2(0.037735846, 0.044444438)
+zoom = Vector2(0.9, 0.9)
+position_smoothing_enabled = true
+position_smoothing_speed = 2.0

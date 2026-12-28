@@ -20,13 +20,14 @@ var jump : bool = false;
 var grounded : bool = false;
 var numJumps : int = 2
 
+var alive : bool = true;
 
-
-
+signal setAlive
 
 func _ready() -> void:
 	print("Initialising Player")
-	numJumps = maxJumps
+	numJumps = maxJumps 
+	setAlive.connect(SetAlive)
 
 
 func HandleInput() -> void:
@@ -39,6 +40,8 @@ func HandleInput() -> void:
 	if Input.is_action_just_pressed("MOVE_JUMP") && (numJumps !=0):
 		moveDirection.y += 1
 		numJumps -=1
+		vVel = 0;
+		$".".velocity.y = 0
 		jump = true
 		
 	
@@ -51,6 +54,12 @@ func HandleInput() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	
+	#if dead then set player state to dead and stop updating
+	if !alive:
+		HandleDeath()
+		return
+	
 	HandleInput()
 	#calculate player velocity and move direction
 	var targetVelocity : Vector2 = ZERO
@@ -69,19 +78,8 @@ func _physics_process(delta: float) -> void:
 	if jump:
 		vVel -= (moveDirection.y * jumpVel)
 		jump = false
-	
-	
-	
-	
-	
-	#combine velocity and set to character
-	
-	
-	
-	#clamp velocities before passing on
-	#clamp(hVel,-max_horizontal_speed,max_horizontal_speed)
-	#clamp(vVel, -max_vertical_speed,max_vertical_speed)
-	
+		
+
 	targetVelocity = Vector2(hVel ,vVel)
 	print(targetVelocity)
 	$".".velocity = targetVelocity
@@ -92,3 +90,11 @@ func _physics_process(delta: float) -> void:
 	#reset jumps when grounded
 	if grounded:
 		numJumps = maxJumps
+
+
+func HandleDeath() -> void:
+		print("Player Dead")
+	
+
+func SetAlive(state : bool) -> void:
+	alive = state
