@@ -1,4 +1,11 @@
-[gd_scene format=3 uid="uid://brxgjpe500tmc"]
+[gd_scene load_steps=6 format=3 uid="uid://brxgjpe500tmc"]
+
+[ext_resource type="Script" uid="uid://15oym50pp4ci" path="res://Scenes/Demo/player.gd" id="1_so2tu"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_aex8v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aex8v"]
+size = Vector2(1.9142418, 5.5322266)
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_aex8v"]
 
@@ -6,40 +13,36 @@
 radius = 0.57547164
 height = 2.0888882
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_aex8v"]
-size = Vector2(1.9142418, 5.5322266)
+[node name="Node2D" type="Node2D"]
 
-[sub_resource type="QuadMesh" id="QuadMesh_aex8v"]
+[node name="Floor" type="Node2D" parent="."]
+position = Vector2(626, 612)
+scale = Vector2(3447.7856, -151.42662)
 
-[node name="Node2D" type="Node2D" unique_id=1500747103]
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Floor"]
+position = Vector2(-0.0008149445, 0.12634182)
+scale = Vector2(0.47626334, 0.9999999)
+mesh = SubResource("QuadMesh_aex8v")
 
-[node name="Player" type="Node2D" parent="." unique_id=950704350]
-position = Vector2(1, -1)
+[node name="StaticBody2D" type="StaticBody2D" parent="Floor"]
+scale = Vector2(1.0176353, 1)
 
-[node name="MeshInstance2D" type="MeshInstance2D" parent="Player" unique_id=1821975065]
-position = Vector2(40, 36.999996)
-scale = Vector2(26.500002, 22.500002)
-mesh = SubResource("CapsuleMesh_aex8v")
-
-[node name="CharacterBody2D" type="CharacterBody2D" parent="Player/MeshInstance2D" unique_id=1190549040]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Player/MeshInstance2D/CharacterBody2D" unique_id=1470961524]
-shape = SubResource("CapsuleShape2D_aex8v")
-
-[node name="Floor" type="Node2D" parent="." unique_id=1887917209]
-position = Vector2(294, 612.00006)
-scale = Vector2(1227.0774, -63.32073)
-
-[node name="RigidBody2D" type="RigidBody2D" parent="Floor" unique_id=82880473]
-physics_interpolation_mode = 2
-position = Vector2(-0.0024448333, 0.12634188)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor/RigidBody2D" unique_id=1470200089]
-position = Vector2(0, -5.9604645e-08)
-scale = Vector2(0.24786073, 0.18075904)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor/StaticBody2D"]
+position = Vector2(-0.0024448335, 0.12634182)
+scale = Vector2(0.24786066, 0.180759)
 shape = SubResource("RectangleShape2D_aex8v")
 
-[node name="MeshInstance2D" type="MeshInstance2D" parent="Floor" unique_id=1579655127]
-position = Vector2(-0.0008149445, 0.1263419)
-scale = Vector2(0.4762634, 1)
-mesh = SubResource("QuadMesh_aex8v")
+[node name="Player" type="CharacterBody2D" parent="."]
+physics_interpolation_mode = 1
+auto_translate_mode = 1
+position = Vector2(41, 44)
+scale = Vector2(26.500002, 22.500002)
+disable_mode = 2
+script = ExtResource("1_so2tu")
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="Player"]
+scale = Vector2(1, 0.99999994)
+mesh = SubResource("CapsuleMesh_aex8v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("CapsuleShape2D_aex8v")

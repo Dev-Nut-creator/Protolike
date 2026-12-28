@@ -1,0 +1,94 @@
+extends CharacterBody2D
+
+
+@export var speed : float = 20;
+@export var jumpVel : float = 1500;
+
+@export var gravityFactor : float = 0.1
+@export var maxJumps : int =2
+@export var friction : float = 0.05
+
+@export var max_speed = 3000
+
+
+
+var hVel : float = 0
+var vVel : float = 0
+var moveDirection : Vector2 = Vector2.ZERO;
+var ZERO : Vector2 = Vector2.ZERO;
+var jump : bool = false;
+var grounded : bool = false;
+var numJumps : int = 2
+
+
+
+
+
+func _ready() -> void:
+	print("Initialising Player")
+	numJumps = maxJumps
+
+
+func HandleInput() -> void:
+	moveDirection = ZERO
+	
+	if Input.is_action_pressed("MOVE_RIGHT"):
+		moveDirection.x += 1
+	if Input.is_action_pressed("MOVE_LEFT"):
+		moveDirection.x -= 1
+	if Input.is_action_just_pressed("MOVE_JUMP") && (numJumps !=0):
+		moveDirection.y += 1
+		numJumps -=1
+		jump = true
+		
+	
+	if moveDirection != ZERO:
+		moveDirection = moveDirection.normalized()
+		if jump:
+			moveDirection.y = 1
+	else:
+		moveDirection = ZERO
+
+
+func _physics_process(delta: float) -> void:
+	HandleInput()
+	#calculate player velocity and move direction
+	var targetVelocity : Vector2 = ZERO
+	
+	#calculate velocity for this frane
+	hVel += moveDirection.x * speed
+	
+	#always apply gravity
+	if not is_on_floor():
+		vVel += (get_gravity().y * gravityFactor)
+	else:
+		vVel = 0
+	#handle horizontal deceleration
+	hVel -= (hVel * friction) 
+	
+	if jump:
+		vVel -= (moveDirection.y * jumpVel)
+		jump = false
+	
+	
+	
+	
+	
+	#combine velocity and set to character
+	
+	
+	
+	#clamp velocities before passing on
+	#clamp(hVel,-max_horizontal_speed,max_horizontal_speed)
+	#clamp(vVel, -max_vertical_speed,max_vertical_speed)
+	
+	targetVelocity = Vector2(hVel ,vVel)
+	print(targetVelocity)
+	$".".velocity = targetVelocity
+	$".".velocity = velocity.limit_length(max_speed)
+	move_and_slide()
+	grounded = is_on_floor()
+	
+	#reset jumps when grounded
+	if grounded:
+		numJumps = maxJumps
