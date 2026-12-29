@@ -9,8 +9,9 @@ extends CharacterBody2D
 @export var friction : float = 0.05
 
 @export var max_speed = 3000
+@export var MaxHealth = 100
 
-
+var health = 0
 
 var hVel : float = 0
 var vVel : float = 0
@@ -23,11 +24,17 @@ var numJumps : int = 0
 var alive : bool = true;
 
 signal setAlive
+signal onCollision
 
 func _ready() -> void:
 	print("Initialising Player")
 	numJumps = maxJumps 
+	health = MaxHealth
+	
 	setAlive.connect(SetAlive)
+	onCollision.connect(HandleCollision)
+	
+	$".".set_collision_layer_value(Globals.PhysicsLayer.PLAYER,true)
 
 
 func HandleInput() -> void:
@@ -52,6 +59,18 @@ func HandleInput() -> void:
 	else:
 		moveDirection = ZERO
 
+
+
+func HandleCollision(layer : Globals.PhysicsLayer, args : Variant) -> void:
+	#handle collision, called by a colliding object via signal "onCollision"
+	match layer:
+		"PROJECTILE" , "ENEMY":
+			#take damage
+			TakeDamage(args)
+	pass
+	
+func TakeDamage(damage : float ) -> void:
+	health -= damage;
 
 func _physics_process(delta: float) -> void:
 	

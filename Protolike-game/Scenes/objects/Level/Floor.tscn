@@ -1,4 +1,6 @@
-[gd_scene load_steps=3 format=3 uid="uid://bmqlwhekg3p6b"]
+[gd_scene load_steps=4 format=3 uid="uid://bmqlwhekg3p6b"]
+
+[ext_resource type="Script" uid="uid://f0bhc4q7bx2f" path="res://Scenes/objects/Level/floor.gd" id="1_7prvp"]
 
 [sub_resource type="QuadMesh" id="QuadMesh_augei"]
 
@@ -6,6 +8,7 @@
 size = Vector2(1.9142418, 5.5322266)
 
 [node name="Floor" type="Node2D"]
+script = ExtResource("1_7prvp")
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="."]
 position = Vector2(-2, 6.0000005)

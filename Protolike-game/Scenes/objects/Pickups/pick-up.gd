@@ -1,8 +1,21 @@
 class_name Pickup
+extends Node
 
-@export var name : String = ""
+@export var pickupName : String = ""
 #player will interact with this object to pick it up
-var pickedUp : bool = false;
+var alive : bool = false
 
 func _init() -> void:
-	print("Created Pickup" + name)
+	print("Created Pickup" + pickupName)
+
+func HandleInput() -> void:
+	pass
+
+func _ready() -> void:
+	pass
+
+func Use() -> void:
+	pass
+	
+func kill() -> void:
+	pass
